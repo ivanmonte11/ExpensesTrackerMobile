@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ExpensesTracker.Views.AddExpensePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:ExpensesTracker.ViewModels"
+    Title="New Expense">
+
+	<ContentPage.BindingContext>
+		<vm:ExpenseViewModel />
+	</ContentPage.BindingContext>
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="15">
+			<Entry Placeholder="Monto" Keyboard="Numeric" Text="{Binding Expense.Amount}" />
+			<DatePicker Date="{Binding Expense.Date}" />
+			<Picker Title="Category" SelectedItem="{Binding Expense.Category}">
+				<Picker.ItemsSource>
+					<x:Array Type="{x:Type x:String}">
+                        <x:String>Food</x:String>
+						<x:String>Transport</x:String>
+						<x:String>Services</x:String>
+						<x:String>Others</x:String>
+					</x:Array>
+				</Picker.ItemsSource>
+			</Picker>
+			<Editor Placeholder="Note" AutoSize="TextChanges" Text="{Binding Expense.Note}" />
+			<Button Text="Save" Command="{Binding SaveCommand}" />
+			<Button Text="Expenses List"
+        Command="{Binding GoToListCommand}"
+        BackgroundColor="LightGray"
+        TextColor="Black" />
+
+		</VerticalStackLayout>
+		
+	</ScrollView>
+</ContentPage>
