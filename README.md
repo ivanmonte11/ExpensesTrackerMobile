@@ -33,19 +33,6 @@ Select Android or iOS target and run the app
 
 Add expenses and view monthly summary
 
-📦 Project Structure
-Code
-ExpensesTracker/
-├── Models/              # Expense model
-├── ViewModels/          # ExpenseViewModel, ExpensesListViewModel
-├── Views/               # AddExpensePage.xaml, ExpensesListPage.xaml
-├── Services/            # ExpenseStorageService for JSON persistence
-├── Converters/          # CategoryColorConverter
-├── AppShell.xaml        # Shell navigation
-└── README.md            # Project documentation
-⚠️ Current Limitations
-No filters or sorting yet
-
 No graphical dashboards or charts
 
 Single-user only
